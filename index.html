@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="SiteRoots builds fast, professional websites for local businesses that get found on Google. Mobile-ready, SEO-optimized, and built to convert visitors into customers. Based in Amarillo, TX."/>
+<meta name="theme-color" content="#1a2435"/>
+<title>SiteRoots — Websites That Get Local Businesses Found</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --navy:#1a2435;--navy-mid:#243044;--navy-light:#2e3d56;
+  --coral:#e84a4a;--coral-dark:#c93939;
+  --light:#f0f3f8;--border:#e0e6ef;--text:#1a2435;--muted:#5a6a80;--white:#ffffff;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',sans-serif;background:var(--light);color:var(--text);overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(26,36,53,0.97);height:66px;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.07);transition:box-shadow 0.3s;}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.nav-logo-mark{width:34px;height:34px;background:var(--coral);border-radius:7px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.82rem;color:white;font-family:'Playfair Display',serif;flex-shrink:0;}
+.nav-logo-name{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:white;}
+.nav-logo-name span{color:var(--coral);}
+.nav-links{display:flex;align-items:center;gap:2rem;list-style:none;}
+.nav-links a{color:rgba(255,255,255,0.72);text-decoration:none;font-size:0.85rem;font-weight:500;transition:color 0.2s;}
+.nav-links a:hover{color:white;}
+.nav-cta{background:var(--coral) !important;color:white !important;padding:9px 22px !important;border-radius:6px !important;font-weight:600 !important;font-size:0.87rem !important;min-height:44px;display:flex !important;align-items:center !important;transition:background 0.2s !important;}
+.nav-cta:hover{background:var(--coral-dark) !important;}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:8px;min-width:44px;min-height:44px;align-items:center;justify-content:center;}
+.hamburger span{display:block;width:22px;height:2px;background:white;border-radius:2px;}
+.mobile-menu{display:none;position:fixed;top:66px;left:0;right:0;background:rgba(26,36,53,0.99);padding:1rem 2rem 1.5rem;flex-direction:column;z-index:99;border-top:1px solid rgba(255,255,255,0.07);}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{color:rgba(255,255,255,0.8);text-decoration:none;font-size:0.98rem;font-weight:500;padding:0.75rem 0;border-bottom:1px solid rgba(255,255,255,0.07);min-height:44px;display:flex;align-items:center;transition:color 0.2s;}
+.mobile-menu a:last-child{color:var(--coral);font-weight:600;border-bottom:none;}
+.mobile-menu a:hover{color:white;}
+
+/* HERO */
+.hero{min-height:100vh;min-height:100svh;background:radial-gradient(ellipse 70% 60% at 80% 40%,rgba(232,74,74,0.08) 0%,transparent 60%),var(--navy);display:flex;align-items:center;padding:110px max(1.5rem,5vw) 70px;position:relative;overflow:hidden;}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:90px;background:linear-gradient(to top,var(--light),transparent);}
+.hero-inner{max-width:1100px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;position:relative;z-index:1;}
+.hero-label{font-size:0.72rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--coral);margin-bottom:1.25rem;display:flex;align-items:center;gap:8px;}
+.hero-label::before{content:'';display:inline-block;width:20px;height:2px;background:var(--coral);}
+h1.hero-title{font-family:'Playfair Display',serif;font-size:clamp(2.4rem,5vw,4rem);font-weight:900;color:white;line-height:1.1;margin-bottom:1.25rem;}
+h1.hero-title em{font-style:normal;color:var(--coral);}
+.hero-sub{font-size:clamp(1rem,2vw,1.1rem);color:rgba(255,255,255,0.65);line-height:1.7;margin-bottom:2.5rem;}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;}
+.btn-coral{background:var(--coral);color:white;padding:14px 30px;border-radius:7px;text-decoration:none;font-weight:600;font-size:0.97rem;transition:background 0.2s,transform 0.2s;border:none;cursor:pointer;display:inline-flex;align-items:center;min-height:48px;}
+.btn-coral:hover{background:var(--coral-dark);transform:translateY(-1px);}
+.btn-ghost{background:transparent;color:white;padding:14px 28px;border-radius:7px;text-decoration:none;font-weight:500;font-size:0.97rem;border:1px solid rgba(255,255,255,0.25);transition:background 0.2s;display:inline-flex;align-items:center;min-height:48px;}
+.btn-ghost:hover{background:rgba(255,255,255,0.08);}
+.hero-stat-box{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09);border-radius:16px;padding:2.5rem;display:flex;flex-direction:column;gap:1.5rem;animation:fadeUp 0.8s 0.2s ease both;}
+.hero-stat{display:flex;align-items:flex-start;gap:1.25rem;padding-bottom:1.5rem;border-bottom:1px solid rgba(255,255,255,0.07);}
+.hero-stat:last-child{border-bottom:none;padding-bottom:0;}
+.hero-stat-num{font-family:'Playfair Display',serif;font-size:3rem;font-weight:900;color:var(--coral);line-height:1;flex-shrink:0;min-width:90px;}
+.hero-stat-text{font-size:0.9rem;color:rgba(255,255,255,0.65);line-height:1.55;padding-top:6px;}
+
+/* SECTIONS */
+section{padding:90px 2rem;}
+.section-inner{max-width:1100px;margin:0 auto;}
+.section-label{font-size:0.72rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--coral);margin-bottom:0.75rem;display:flex;align-items:center;gap:8px;}
+.section-label::before{content:'';display:inline-block;width:20px;height:2px;background:var(--coral);}
+h2.section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.75rem);font-weight:700;line-height:1.15;margin-bottom:1rem;color:var(--navy);}
+.section-lead{font-size:1.05rem;color:var(--muted);line-height:1.7;max-width:560px;}
+
+/* STATS */
+#stats{background:white;}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}
+.stat-card{background:var(--light);border-radius:14px;padding:2.25rem 1.75rem;border-top:3px solid var(--coral);transition:transform 0.25s ease,box-shadow 0.25s ease;}
+.stat-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(26,36,53,0.1);}
+.stat-card-num{font-family:'Playfair Display',serif;font-size:clamp(3rem,6vw,4.5rem);font-weight:900;color:var(--navy);line-height:1;margin-bottom:1rem;}
+.stat-card-text{font-size:0.95rem;color:var(--muted);line-height:1.6;}
+
+/* PROBLEM */
+#problem{background:var(--navy);}
+#problem .section-label{color:var(--coral);}
+#problem h2.section-title{color:white;}
+#problem .section-lead{color:rgba(255,255,255,0.55);}
+.problem-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;margin-top:3rem;}
+.problem-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09);border-radius:14px;padding:2rem;transition:background 0.2s;}
+.problem-card:hover{background:rgba(255,255,255,0.08);}
+.problem-icon{width:44px;height:44px;background:rgba(232,74,74,0.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:1.1rem;}
+.problem-card h3{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:white;margin-bottom:0.5rem;}
+.problem-card p{font-size:0.9rem;color:rgba(255,255,255,0.58);line-height:1.65;}
+
+/* PERFORMANCE */
+#performance{background:white;}
+.perf-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:3rem;}
+.perf-card{border-radius:14px;padding:2rem;}
+.perf-card.light{background:var(--light);border:1px solid var(--border);}
+.perf-card.dark{background:var(--navy);}
+.perf-card-label{display:flex;align-items:center;gap:10px;font-size:0.8rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1.5rem;}
+.perf-card.light .perf-card-label{color:var(--navy);}
+.perf-card.dark .perf-card-label{color:white;}
+.perf-icon{width:32px;height:32px;background:var(--coral);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:1rem;}
+.perf-stat{padding:0.75rem 0;border-bottom:1px solid rgba(0,0,0,0.07);display:flex;align-items:flex-start;gap:10px;}
+.perf-card.dark .perf-stat{border-bottom-color:rgba(255,255,255,0.07);}
+.perf-stat:last-child{border-bottom:none;}
+.perf-dot{width:8px;height:8px;border-radius:50%;background:var(--coral);flex-shrink:0;margin-top:6px;}
+.perf-stat p{font-size:0.9rem;line-height:1.55;}
+.perf-card.light .perf-stat p{color:var(--muted);}
+.perf-card.dark .perf-stat p{color:rgba(255,255,255,0.65);}
+
+/* WHAT WE BUILD */
+#services{background:var(--light);}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:3rem;}
+.service-card{background:white;border-radius:14px;padding:2rem;border:1px solid var(--border);transition:transform 0.25s ease,box-shadow 0.25s ease,border-color 0.25s ease;}
+.service-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(26,36,53,0.09);border-color:var(--coral);}
+.service-num{font-family:'Playfair Display',serif;font-size:3rem;font-weight:900;color:var(--coral);opacity:0.2;line-height:1;margin-bottom:0.75rem;}
+.service-card h3{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--navy);margin-bottom:0.6rem;}
+.service-card p{font-size:0.9rem;color:var(--muted);line-height:1.65;}
+
+/* WHAT'S INCLUDED BANNER */
+.included-banner{background:var(--coral);border-radius:16px;padding:2.5rem;margin-top:3rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;}
+.included-banner h3{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:white;margin-bottom:0.4rem;}
+.included-banner p{font-size:0.95rem;color:rgba(255,255,255,0.82);line-height:1.6;}
+.included-list{display:flex;flex-wrap:wrap;gap:0.6rem;margin-top:1.25rem;}
+.included-tag{background:rgba(255,255,255,0.18);color:white;font-size:0.8rem;font-weight:600;padding:5px 14px;border-radius:20px;white-space:nowrap;}
+
+/* PRICING */
+#pricing{background:white;}
+.pricing-intro{margin-bottom:3rem;}
+.all-included-note{display:inline-flex;align-items:center;gap:8px;background:#fef2f2;border:1px solid rgba(232,74,74,0.25);color:var(--coral-dark);font-size:0.85rem;font-weight:600;padding:8px 18px;border-radius:20px;margin-top:1rem;}
+.all-included-note::before{content:'✓';}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.price-card{background:var(--light);border-radius:16px;padding:2.25rem;border:1px solid var(--border);position:relative;transition:transform 0.25s ease,box-shadow 0.25s ease;}
+.price-card:hover{transform:translateY(-4px);box-shadow:0 14px 36px rgba(26,36,53,0.1);}
+.price-card.featured{background:var(--navy);border-color:var(--coral);}
+.price-popular{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--coral);color:white;font-size:0.7rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:4px 16px;border-radius:20px;white-space:nowrap;}
+.price-tier{font-size:0.74rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--coral);margin-bottom:0.75rem;}
+.price-amount{font-family:'Playfair Display',serif;font-size:3rem;font-weight:900;line-height:1;margin-bottom:0.25rem;}
+.price-card:not(.featured) .price-amount{color:var(--navy);}
+.price-card.featured .price-amount{color:white;}
+.price-period{font-size:0.82rem;margin-bottom:0.6rem;}
+.price-card:not(.featured) .price-period{color:var(--muted);}
+.price-card.featured .price-period{color:rgba(255,255,255,0.5);}
+.price-tagline{font-size:0.88rem;font-weight:600;padding:7px 0;margin-bottom:1.25rem;border-top:1px solid rgba(232,74,74,0.15);border-bottom:1px solid rgba(232,74,74,0.15);color:var(--coral);}
+.price-card.featured .price-tagline{border-color:rgba(232,74,74,0.3);}
+.price-features{list-style:none;display:flex;flex-direction:column;gap:0.65rem;margin-bottom:2rem;}
+.price-features li{display:flex;align-items:flex-start;gap:9px;font-size:0.9rem;line-height:1.5;}
+.price-card:not(.featured) .price-features li{color:var(--muted);}
+.price-card.featured .price-features li{color:rgba(255,255,255,0.75);}
+.price-features li::before{content:'✓';color:var(--coral);font-weight:700;font-size:0.85rem;flex-shrink:0;margin-top:1px;}
+.btn-price-coral{display:flex;align-items:center;justify-content:center;background:var(--coral);color:white;padding:13px;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.95rem;transition:background 0.2s,transform 0.2s;min-height:48px;}
+.btn-price-coral:hover{background:var(--coral-dark);transform:translateY(-1px);}
+.btn-price-outline{display:flex;align-items:center;justify-content:center;background:transparent;color:var(--navy);border:1.5px solid var(--navy);padding:13px;border-radius:8px;text-decoration:none;font-weight:600;font-size:0.95rem;transition:background 0.2s,color 0.2s;min-height:48px;}
+.btn-price-outline:hover{background:var(--navy);color:white;}
+
+/* HOSTING ADD-ON */
+#hosting{background:var(--navy);}
+#hosting .section-label{color:var(--coral);}
+#hosting h2.section-title{color:white;}
+#hosting .section-lead{color:rgba(255,255,255,0.55);}
+.hosting-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:3rem;}
+.hosting-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09);border-radius:14px;padding:2rem;transition:background 0.2s,border-color 0.2s;}
+.hosting-card:hover{background:rgba(255,255,255,0.08);border-color:rgba(232,74,74,0.4);}
+.hosting-card.featured{background:var(--coral);border-color:var(--coral);}
+.hosting-price{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900;line-height:1;margin-bottom:0.25rem;}
+.hosting-card:not(.featured) .hosting-price{color:white;}
+.hosting-card.featured .hosting-price{color:white;}
+.hosting-per{font-size:0.82rem;margin-bottom:1rem;}
+.hosting-card:not(.featured) .hosting-per{color:rgba(255,255,255,0.45);}
+.hosting-card.featured .hosting-per{color:rgba(255,255,255,0.75);}
+.hosting-name{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;margin-bottom:1rem;}
+.hosting-card:not(.featured) .hosting-name{color:white;}
+.hosting-card.featured .hosting-name{color:white;}
+.hosting-features{list-style:none;display:flex;flex-direction:column;gap:0.6rem;}
+.hosting-features li{display:flex;align-items:flex-start;gap:8px;font-size:0.88rem;line-height:1.5;}
+.hosting-card:not(.featured) .hosting-features li{color:rgba(255,255,255,0.6);}
+.hosting-card.featured .hosting-features li{color:rgba(255,255,255,0.9);}
+.hosting-features li::before{content:'✓';color:var(--coral);font-weight:700;font-size:0.8rem;flex-shrink:0;margin-top:2px;}
+.hosting-card.featured .hosting-features li::before{color:white;}
+.hosting-note{margin-top:2.5rem;text-align:center;font-size:0.88rem;color:rgba(255,255,255,0.4);}
+.hosting-note strong{color:rgba(255,255,255,0.65);}
+
+/* PROCESS */
+#process{background:var(--light);}
+.process-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:3.5rem;position:relative;}
+.process-steps::before{content:'';position:absolute;top:28px;left:10%;right:10%;height:1px;background:rgba(232,74,74,0.25);z-index:0;}
+.process-step{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 0.5rem;position:relative;z-index:1;}
+.process-num{width:56px;height:56px;border-radius:50%;background:var(--coral);color:white;font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:900;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;flex-shrink:0;}
+.process-step h4{font-size:0.9rem;font-weight:600;color:var(--navy);margin-bottom:0.4rem;}
+.process-step p{font-size:0.8rem;color:var(--muted);line-height:1.5;}
+
+/* CONTACT - no form, just CTA + info */
+#contact{background:var(--coral);background-image:radial-gradient(ellipse at 75% 0%,rgba(255,255,255,0.08) 0%,transparent 55%);}
+.contact-inner{max-width:800px;margin:0 auto;text-align:center;}
+.contact-inner h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.25rem);font-weight:900;color:white;line-height:1.1;margin-bottom:1rem;}
+.contact-inner p{font-size:1.1rem;color:rgba(255,255,255,0.8);line-height:1.7;margin-bottom:2.5rem;max-width:540px;margin-left:auto;margin-right:auto;}
+.contact-cta-row{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:3rem;}
+.btn-white{background:white;color:var(--coral);padding:15px 36px;border-radius:8px;text-decoration:none;font-weight:700;font-size:1.05rem;transition:background 0.2s,transform 0.2s;display:inline-flex;align-items:center;min-height:52px;gap:8px;}
+.btn-white:hover{background:rgba(255,255,255,0.9);transform:translateY(-2px);}
+.btn-white-ghost{background:transparent;color:white;border:2px solid rgba(255,255,255,0.5);padding:15px 36px;border-radius:8px;text-decoration:none;font-weight:600;font-size:1.05rem;transition:background 0.2s;display:inline-flex;align-items:center;min-height:52px;}
+.btn-white-ghost:hover{background:rgba(255,255,255,0.1);}
+.contact-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;}
+.contact-card{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);border-radius:12px;padding:1.5rem;text-align:center;}
+.contact-card-icon{font-size:1.75rem;margin-bottom:0.75rem;}
+.contact-card-label{font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:rgba(255,255,255,0.6);margin-bottom:0.4rem;}
+.contact-card-value{font-size:0.95rem;font-weight:600;color:white;}
+.contact-card-value a{color:white;text-decoration:none;}
+.contact-card-value a:hover{text-decoration:underline;}
+
+/* FOOTER */
+footer{background:#0f1820;padding:48px 2rem 28px;}
+.footer-inner{max-width:1100px;margin:0 auto;}
+.footer-top{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:3rem;margin-bottom:2.5rem;padding-bottom:2.5rem;border-bottom:1px solid rgba(255,255,255,0.07);}
+.footer-brand p{font-size:0.87rem;line-height:1.7;margin-top:0.75rem;color:rgba(255,255,255,0.38);}
+.footer-col h4{font-size:0.74rem;text-transform:uppercase;letter-spacing:0.1em;color:rgba(255,255,255,0.4);margin-bottom:1rem;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:0.6rem;}
+.footer-col ul a{color:rgba(255,255,255,0.5);text-decoration:none;font-size:0.87rem;transition:color 0.2s;display:inline-block;padding:2px 0;}
+.footer-col ul a:hover{color:var(--coral);}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;font-size:0.78rem;color:rgba(255,255,255,0.3);}
+.footer-bottom a{color:var(--coral);text-decoration:none;}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px);}to{opacity:1;transform:translateY(0);}}
+.fade-up{opacity:0;transform:translateY(18px);transition:opacity 0.55s ease,transform 0.55s ease;}
+.fade-up.visible{opacity:1;transform:translateY(0);}
+.hero-left{animation:fadeUp 0.7s ease both;}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  .nav-links{display:none;}.hamburger{display:flex;}
+  .hero-inner{grid-template-columns:1fr;gap:2.5rem;}
+  .stats-grid{grid-template-columns:1fr;}
+  .problem-grid{grid-template-columns:1fr;}
+  .perf-grid{grid-template-columns:1fr;}
+  .services-grid{grid-template-columns:1fr 1fr;}
+  .pricing-grid{grid-template-columns:1fr;}
+  .hosting-grid{grid-template-columns:1fr;}
+  .process-steps{grid-template-columns:1fr 1fr;gap:1.5rem;}
+  .process-steps::before{display:none;}
+  .contact-cards{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr 1fr;gap:2rem;}
+}
+@media(max-width:600px){
+  section{padding:60px 1.25rem;}
+  .hero{padding:90px 1.25rem 55px;}
+  .services-grid{grid-template-columns:1fr;}
+  .contact-cta-row{flex-direction:column;align-items:center;}
+  .footer-top{grid-template-columns:1fr;gap:1.75rem;}
+  nav{padding:0 1rem;}
+  .included-banner{flex-direction:column;}
+}
+@media(max-width:420px){
+  .hero-actions{flex-direction:column;}
+  h1.hero-title{font-size:2.1rem;}
+  .process-steps{grid-template-columns:1fr;}
+}
+@media(min-width:1400px){.section-inner{max-width:1200px;}}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="#home" class="nav-logo">
+    <div class="nav-logo-mark">SR</div>
+    <div class="nav-logo-name">Site<span>Roots</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#stats">Why It Matters</a></li>
+    <li><a href="#services">What We Build</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#hosting">Hosting</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Free Quote</a></li>
+  </ul>
+  <button class="hamburger" id="menuBtn" aria-label="Open menu"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#stats" onclick="closeMenu()">Why It Matters</a>
+  <a href="#services" onclick="closeMenu()">What We Build</a>
+  <a href="#pricing" onclick="closeMenu()">Pricing</a>
+  <a href="#hosting" onclick="closeMenu()">Hosting</a>
+  <a href="#process" onclick="closeMenu()">Process</a>
+  <a href="#contact" onclick="closeMenu()">Get a Free Quote →</a>
+</div>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-label">Web Design for Local Businesses</div>
+      <h1 class="hero-title">Your Customers<br/>Are Looking<br/>For You <em>Online.</em></h1>
+      <p class="hero-sub">We build fast, professional websites that get local businesses found on Google and turn visitors into paying customers — everything included, no surprises.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-coral">Get a Free Quote</a>
+        <a href="#stats" class="btn-ghost">See Why It Matters</a>
+      </div>
+    </div>
+    <div class="hero-stat-box fade-up">
+      <div class="hero-stat">
+        <div class="hero-stat-num">81%</div>
+        <div class="hero-stat-text">of customers research a business online before they buy — if you're not there, they go to a competitor.</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">27%</div>
+        <div class="hero-stat-text">of small businesses have NO website, handing competitors a free advantage every single day.</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">80%+</div>
+        <div class="hero-stat-text">of consumers say they trust a business more when it has a professional website.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="section-inner">
+    <div class="section-label">The Reality Right Now</div>
+    <h2 class="section-title">Most customers are online.<br/>Is your business there to meet them?</h2>
+    <div class="stats-grid">
+      <div class="stat-card fade-up">
+        <div class="stat-card-num">81%</div>
+        <div class="stat-card-text">of shoppers research a business online before they buy. If you don't have a website, you don't exist to them.</div>
+      </div>
+      <div class="stat-card fade-up">
+        <div class="stat-card-num">27%</div>
+        <div class="stat-card-text">of small businesses still have NO website — giving their competitors a completely free advantage every day.</div>
+      </div>
+      <div class="stat-card fade-up">
+        <div class="stat-card-num">80%+</div>
+        <div class="stat-card-text">of consumers say they trust a business more when it has a professional, well-designed website.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="section-inner">
+    <div class="section-label">What You're Losing Without a Website</div>
+    <h2 class="section-title">Every day without a website,<br/>customers choose your competitor.</h2>
+    <p class="section-lead">A missing or outdated website doesn't just cost you clicks — it costs you real revenue.</p>
+    <div class="problem-grid">
+      <div class="problem-card fade-up"><div class="problem-icon">🔍</div><h3>Invisible on Google</h3><p>70–80% of customers visit a website before buying. If you're not online, you don't exist in their search results.</p></div>
+      <div class="problem-card fade-up"><div class="problem-icon">🌙</div><h3>Zero After-Hours Leads</h3><p>A website works 24/7 — even while you sleep. Without one, you miss every inquiry that comes in outside business hours.</p></div>
+      <div class="problem-card fade-up"><div class="problem-icon">⚠️</div><h3>Lost Credibility</h3><p>Customers question whether a business is legitimate if it has no website. First impressions happen online now — not in person.</p></div>
+      <div class="problem-card fade-up"><div class="problem-icon">📱</div><h3>Missing Mobile Traffic</h3><p>62% of all internet traffic is on mobile. If your site isn't mobile-ready — or doesn't exist — you're handing customers away.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PERFORMANCE -->
+<section id="performance">
+  <div class="section-inner">
+    <div class="section-label">Design &amp; Speed Matter More Than You Think</div>
+    <h2 class="section-title">A bad website can be worse<br/>than no website.</h2>
+    <p class="section-lead">Slow load times and poor mobile design cost you customers and tank your Google ranking.</p>
+    <div class="perf-grid">
+      <div class="perf-card light fade-up">
+        <div class="perf-card-label"><div class="perf-icon">⚡</div>Speed</div>
+        <div class="perf-stat"><div class="perf-dot"></div><p>53% of mobile users leave if a page takes more than 3 seconds to load</p></div>
+        <div class="perf-stat"><div class="perf-dot"></div><p>Each extra second of load time cuts conversions by 4.42%</p></div>
+        <div class="perf-stat"><div class="perf-dot"></div><p>Sites loading in 1 second convert 3× better than 5-second sites</p></div>
+        <div class="perf-stat"><div class="perf-dot"></div><p>82% of customers say a slow site damages their trust in a brand</p></div>
+      </div>
+      <div class="perf-card dark fade-up">
+        <div class="perf-card-label"><div class="perf-icon">📱</div><span style="color:white;">Mobile</span></div>
+        <div class="perf-stat"><div class="perf-dot"></div><p>62% of all internet traffic worldwide is on mobile devices</p></div>
+        <div class="perf-stat"><div class="perf-dot"></div><p>74% of users return to a site that is mobile-friendly</p></div>
+        <div class="perf-stat"><div class="perf-dot"></div><p>84% of mobile users hit problems on poorly built sites</p></div>
+        <div class="perf-stat"><div class="perf-dot"></div><p>Visitors judge your website design in just 50 milliseconds</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT WE BUILD -->
+<section id="services">
+  <div class="section-inner">
+    <div class="section-label">Let's Fix That</div>
+    <h2 class="section-title">We build fast, professional websites<br/>that turn visitors into customers.</h2>
+    <p class="section-lead">Every site is built around three non-negotiables — because cutting corners on any of them means losing customers.</p>
+    <div class="services-grid">
+      <div class="service-card fade-up"><div class="service-num">1</div><h3>Built for Mobile</h3><p>Every site looks great and works perfectly on phones, tablets, and desktops. Over 62% of your visitors are on mobile — we make sure they stay.</p></div>
+      <div class="service-card fade-up"><div class="service-num">2</div><h3>Fast by Default</h3><p>No bloated page builders, no slow external scripts. Our sites load in under a second so you never lose a customer at the door.</p></div>
+      <div class="service-card fade-up"><div class="service-num">3</div><h3>Found on Google</h3><p>SEO-ready from day one — meta tags, schema markup, Google Business Profile setup, and local citations so customers find you first.</p></div>
+    </div>
+
+    <!-- EVERYTHING INCLUDED BANNER -->
+    <div class="included-banner fade-up">
+      <div>
+        <h3>Everything included. No upsells. No surprises.</h3>
+        <p>Every package comes with the full SiteRoots experience — from design to launch to SEO setup. You pick your package based on the size of your site, not what features you can afford.</p>
+        <div class="included-list">
+          <span class="included-tag">✓ Mobile-Optimized Design</span>
+          <span class="included-tag">✓ Lightning Fast Performance</span>
+          <span class="included-tag">✓ Full SEO Setup</span>
+          <span class="included-tag">✓ Schema Markup</span>
+          <span class="included-tag">✓ Google Business Profile Setup</span>
+          <span class="included-tag">✓ Contact Form</span>
+          <span class="included-tag">✓ Domain + Hosting Help</span>
+          <span class="included-tag">✓ Revisions Until You're Happy</span>
+          <span class="included-tag">✓ You Own Everything</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-inner">
+    <div class="pricing-intro">
+      <div class="section-label">Simple Pricing</div>
+      <h2 class="section-title">No hidden fees. No monthly traps.<br/>Just a great website.</h2>
+      <p class="section-lead">Flat-rate pricing for local businesses. The only difference between packages is the size of your site — every feature is included in all three.</p>
+      <div class="all-included-note">All features included in every package — pick your size, not your features</div>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card fade-up">
+        <div class="price-tier">Starter</div>
+        <div class="price-amount">$399</div>
+        <div class="price-period">one-time · delivered in 5 days</div>
+        <div class="price-tagline">Perfect for brand-new businesses</div>
+        <ul class="price-features">
+          <li>Single-page website (up to 5 sections)</li>
+          <li>Mobile-optimized &amp; lightning fast</li>
+          <li>Contact form included</li>
+          <li>Full SEO setup + schema markup</li>
+          <li>Google Business Profile setup</li>
+          <li>Domain + hosting help</li>
+          <li>Revisions until you're happy</li>
+          <li>You own 100% of everything</li>
+        </ul>
+        <a href="#contact" class="btn-price-outline">Get Started</a>
+      </div>
+      <div class="price-card featured fade-up">
+        <div class="price-popular">Most Popular</div>
+        <div class="price-tier">Professional</div>
+        <div class="price-amount">$699</div>
+        <div class="price-period">one-time · delivered in 7 days</div>
+        <div class="price-tagline">Best for established local businesses</div>
+        <ul class="price-features">
+          <li>Multi-section website (up to 8 sections)</li>
+          <li>Mobile-optimized &amp; lightning fast</li>
+          <li>Contact + quote forms included</li>
+          <li>Full SEO setup + schema markup</li>
+          <li>Google Business Profile setup</li>
+          <li>Domain + hosting help</li>
+          <li>Photo gallery section</li>
+          <li>Revisions until you're happy</li>
+          <li>You own 100% of everything</li>
+        </ul>
+        <a href="#contact" class="btn-price-coral">Get Started</a>
+      </div>
+      <div class="price-card fade-up">
+        <div class="price-tier">Growth</div>
+        <div class="price-amount">$999</div>
+        <div class="price-period">one-time · delivered in 10 days</div>
+        <div class="price-tagline">For businesses ready to dominate locally</div>
+        <ul class="price-features">
+          <li>Full multi-page website (unlimited sections)</li>
+          <li>Mobile-optimized &amp; lightning fast</li>
+          <li>All forms + booking/quote widgets</li>
+          <li>Full SEO setup + schema markup</li>
+          <li>Google Business Profile setup</li>
+          <li>Local citations (10+ directories)</li>
+          <li>Google Analytics setup</li>
+          <li>Domain + hosting help</li>
+          <li>Revisions until you're happy</li>
+          <li>You own 100% of everything</li>
+        </ul>
+        <a href="#contact" class="btn-price-outline">Get Started</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOSTING -->
+<section id="hosting">
+  <div class="section-inner">
+    <div class="section-label">Keep It Running</div>
+    <h2 class="section-title">We host your website too —<br/>so you never have to think about it.</h2>
+    <p class="section-lead">After launch, add our managed hosting and we handle everything — updates, uptime, backups, and security. You focus on your business, we keep the lights on.</p>
+    <div class="hosting-grid">
+      <div class="hosting-card fade-up">
+        <div class="hosting-price">$20</div>
+        <div class="hosting-per">/month · Basic Hosting</div>
+        <div class="hosting-name">Basic</div>
+        <ul class="hosting-features">
+          <li>Fast, reliable hosting on Netlify CDN</li>
+          <li>SSL certificate (https) included</li>
+          <li>99.9% uptime guarantee</li>
+          <li>Monthly backups</li>
+          <li>Email support</li>
+        </ul>
+      </div>
+      <div class="hosting-card featured fade-up">
+        <div class="hosting-price">$35</div>
+        <div class="hosting-per">/month · Most Popular</div>
+        <div class="hosting-name">Managed</div>
+        <ul class="hosting-features">
+          <li>Everything in Basic</li>
+          <li>Weekly backups</li>
+          <li>Content updates (up to 2/month)</li>
+          <li>Google Business Profile maintenance</li>
+          <li>Priority email &amp; text support</li>
+          <li>Monthly performance report</li>
+        </ul>
+      </div>
+      <div class="hosting-card fade-up">
+        <div class="hosting-price">$50</div>
+        <div class="hosting-per">/month · Full Care</div>
+        <div class="hosting-name">Growth Care</div>
+        <ul class="hosting-features">
+          <li>Everything in Managed</li>
+          <li>Unlimited small content updates</li>
+          <li>Local SEO maintenance</li>
+          <li>Review monitoring &amp; response tips</li>
+          <li>Quarterly site refresh</li>
+          <li>Priority same-day support</li>
+        </ul>
+      </div>
+    </div>
+    <p class="hosting-note">Hosting is <strong>completely optional</strong> — you can self-host for free on Netlify anytime. We offer this for clients who'd rather not think about it.</p>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-inner">
+    <div class="section-label">How It Works</div>
+    <h2 class="section-title">From quote to live website<br/>in under 2 weeks.</h2>
+    <p class="section-lead">A simple, stress-free process — no technical knowledge required on your end.</p>
+    <div class="process-steps">
+      <div class="process-step fade-up"><div class="process-num">1</div><h4>Free Quote Call</h4><p>15 minutes to understand your business and what you need.</p></div>
+      <div class="process-step fade-up"><div class="process-num">2</div><h4>50% Deposit</h4><p>Simple invoice, secure payment. We get started same day.</p></div>
+      <div class="process-step fade-up"><div class="process-num">3</div><h4>We Build It</h4><p>Fast, clean, SEO-ready. Preview link in 5–7 business days.</p></div>
+      <div class="process-step fade-up"><div class="process-num">4</div><h4>You Review</h4><p>Request changes. We revise until you're 100% happy.</p></div>
+      <div class="process-step fade-up"><div class="process-num">5</div><h4>Go Live</h4><p>Final payment, domain connected, site is live. Done.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT - CTA only, no form -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="contact-inner">
+      <h2>Ready to get your business found online?</h2>
+      <p>Call or text us directly — we'll give you a free quote on the spot. No pressure, no sales pitch, no spam.</p>
+      <div class="contact-cta-row">
+        <a href="tel:+18065550000" class="btn-white">📞 Call or Text Us</a>
+        <a href="mailto:hello@siteroots.com" class="btn-white-ghost">✉️ Send an Email</a>
+      </div>
+      <div class="contact-cards">
+        <div class="contact-card">
+          <div class="contact-card-icon">📞</div>
+          <div class="contact-card-label">Phone / Text</div>
+          <div class="contact-card-value"><a href="tel:+18065550000">(806) 555-0000</a></div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon">✉️</div>
+          <div class="contact-card-label">Email</div>
+          <div class="contact-card-value"><a href="mailto:hello@siteroots.com">hello@siteroots.com</a></div>
+        </div>
+        <div class="contact-card">
+          <div class="contact-card-icon">📍</div>
+          <div class="contact-card-label">Based In</div>
+          <div class="contact-card-value">Amarillo, TX</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#home" class="nav-logo">
+          <div class="nav-logo-mark" style="width:30px;height:30px;font-size:0.78rem;">SR</div>
+          <div class="nav-logo-name" style="font-size:1.05rem;color:white;">Site<span>Roots</span></div>
+        </a>
+        <p>Fast, professional websites for local businesses. Everything included, no surprises. Based in Amarillo, TX — serving businesses everywhere.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Website Design</a></li>
+          <li><a href="#services">Mobile Optimization</a></li>
+          <li><a href="#services">SEO Setup</a></li>
+          <li><a href="#services">Google Business Profile</a></li>
+          <li><a href="#hosting">Managed Hosting</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#stats">Why It Matters</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#hosting">Hosting Plans</a></li>
+          <li><a href="#process">How It Works</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 SiteRoots · Amarillo, TX · Built for local businesses</span>
+      <span>Need a website? <a href="#contact">Let's talk.</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const menuBtn=document.getElementById('menuBtn');
+  const mobileMenu=document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click',()=>mobileMenu.classList.toggle('open'));
+  function closeMenu(){mobileMenu.classList.remove('open');}
+  const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.1});
+  document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+  window.addEventListener('scroll',()=>{document.getElementById('navbar').style.boxShadow=window.scrollY>20?'0 4px 24px rgba(0,0,0,0.4)':'none';},{passive:true});
+</script>
+</body>
+</html>
